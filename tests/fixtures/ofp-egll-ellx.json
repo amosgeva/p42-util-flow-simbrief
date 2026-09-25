@@ -1,5 +1,9 @@
 {
-  "fetch": { "userid": "000000", "static_id": {}, "status": "Success" },
+  "fetch": {
+    "userid": "000000",
+    "static_id": {},
+    "status": "Success"
+  },
   "params": {
     "request_id": "000000001",
     "user_id": "000000",
@@ -18,7 +22,13 @@
     "avg_wind_dir": "246",
     "avg_wind_spd": "028",
     "route_distance": "302",
-    "route": "DET1J DET L6 DVR UL9 KONAN UL607 REMBA 5030N00500E BENUX2A"
+    "route": "DET1J DET L6 DVR UL9 KONAN UL607 REMBA 5030N00500E BENUX2A",
+    "air_distance": "318",
+    "cruise_tas": "447",
+    "cruise_mach": ".78",
+    "stepclimb_string": "EGLL/0350/REMBA/0370",
+    "sid_ident": {},
+    "star_ident": {}
   },
   "origin": {
     "icao_code": "EGLL",
@@ -28,7 +38,8 @@
     "pos_long": "-0.461389",
     "trans_alt": "6000",
     "plan_rwy": "09R",
-    "metar": "EGLL 151120Z AUTO 01008KT 300V050 9999 FEW038 26/14 Q1017"
+    "metar": "EGLL 151120Z AUTO 01008KT 300V050 9999 FEW038 26/14 Q1017",
+    "name": "LONDON HEATHROW"
   },
   "destination": {
     "icao_code": "ELLX",
@@ -38,27 +49,183 @@
     "pos_long": "6.204444",
     "trans_alt": "5000",
     "plan_rwy": "24",
-    "metar": "ELLX 151120Z 24012KT 9999 SCT030 22/12 Q0998 NOSIG"
+    "metar": "ELLX 151120Z 24012KT 9999 SCT030 22/12 Q0998 NOSIG",
+    "name": "LUXEMBOURG"
   },
   "alternate": {
     "icao_code": "EDFH",
     "iata_code": "HHN",
     "elevation": "1649",
-    "metar": "EDFH 151120Z 25010KT CAVOK 23/11 Q1016"
+    "metar": "EDFH 151120Z 25010KT CAVOK 23/11 Q1016",
+    "name": "FRANKFURT HAHN",
+    "pos_lat": "49.948333",
+    "pos_long": "7.263889"
   },
-  "aircraft": { "icaocode": "A320" },
+  "aircraft": {
+    "icaocode": "A320"
+  },
   "fuel": {
-    "plan_ramp": "5416",
+    "taxi": "200",
+    "enroute_burn": "2413",
+    "contingency": "121",
+    "alternate_burn": "1009",
     "reserve": "1112",
-    "alternate_burn": "1009"
+    "etops": "0",
+    "extra": "561",
+    "min_takeoff": "4655",
+    "plan_takeoff": "5216",
+    "plan_landing": "2803",
+    "plan_ramp": "5416"
   },
-  "times": { "sched_block": "4800" },
+  "times": {
+    "sched_block": "4800",
+    "sched_out": "1786794600",
+    "sched_in": "1786799400",
+    "est_time_enroute": "4200"
+  },
   "weights": {
     "pax_count": "150",
     "cargo": "3842",
     "payload": "15749",
     "est_zfw": "59778",
     "est_tow": "65044",
-    "est_ldw": "62674"
+    "est_ldw": "62674",
+    "oew": "44029",
+    "max_zfw": "62500",
+    "max_tow": "73500",
+    "max_ldw": "64500"
+  },
+  "atc": {
+    "callsign": "TST414",
+    "flightplan_text": "(FPL-TST414-IS\n-A320/M-SDE2E3FGHIJ1RWXY/LB1\n-EGLL1150\n-N0447F350 DET1J DET L6 DVR UL9 KONAN UL607 REMBA 5030N00500E BENUX2A\n-ELLX0120 EDFH)"
+  },
+  "files": {
+    "directory": "https://www.simbrief.com/ofp/flightplans/",
+    "pdf": {
+      "name": "PDF Document",
+      "link": "EGLLELLX_PDF_1786793700.pdf"
+    }
+  },
+  "navlog": {
+    "fix": [
+      {
+        "ident": "D090E",
+        "type": "wpt",
+        "via_airway": "DET1J",
+        "is_sid_star": "1"
+      },
+      {
+        "ident": "DET",
+        "type": "vor",
+        "via_airway": "DET1J",
+        "is_sid_star": "1"
+      },
+      {
+        "ident": "TOC",
+        "type": "ltlg",
+        "via_airway": "L6",
+        "is_sid_star": "0"
+      },
+      {
+        "ident": "DVR",
+        "type": "vor",
+        "via_airway": "L6",
+        "is_sid_star": "0"
+      },
+      {
+        "ident": "KONAN",
+        "type": "wpt",
+        "via_airway": "UL9",
+        "is_sid_star": "0"
+      },
+      {
+        "ident": "REMBA",
+        "type": "wpt",
+        "via_airway": "UL607",
+        "is_sid_star": "0"
+      },
+      {
+        "ident": "5030N00500E",
+        "type": "ltlg",
+        "via_airway": "DCT",
+        "is_sid_star": "0"
+      },
+      {
+        "ident": "TOD",
+        "type": "ltlg",
+        "via_airway": "DCT",
+        "is_sid_star": "0"
+      },
+      {
+        "ident": "BENUX",
+        "type": "wpt",
+        "via_airway": "BENUX2A",
+        "is_sid_star": "1"
+      },
+      {
+        "ident": "ELLX",
+        "type": "apt",
+        "via_airway": "BENUX2A",
+        "is_sid_star": "1"
+      }
+    ]
+  },
+  "tlr": {
+    "takeoff": {
+      "conditions": {
+        "airport_icao": "EGLL",
+        "planned_runway": "09R",
+        "planned_weight": "65044"
+      },
+      "runway": [
+        {
+          "identifier": "09L",
+          "flap_setting": "1",
+          "thrust_setting": "TOGA",
+          "speeds_v1": "139",
+          "speeds_vr": "141",
+          "speeds_v2": "146",
+          "length_tora": "12802"
+        },
+        {
+          "identifier": "09R",
+          "flap_setting": "1+F",
+          "thrust_setting": "FLEX",
+          "flex_temperature": "52",
+          "speeds_v1": "142",
+          "speeds_vr": "145",
+          "speeds_v2": "149",
+          "bleed_setting": "ON",
+          "anti_ice_setting": "OFF",
+          "length_tora": "12008"
+        }
+      ]
+    },
+    "landing": {
+      "conditions": {
+        "airport_icao": "ELLX",
+        "planned_runway": "24",
+        "planned_weight": "62674",
+        "flap_setting": "FULL"
+      },
+      "distance_dry": {
+        "weight": "62674",
+        "flap_setting": "FULL",
+        "brake_setting": "MED",
+        "speeds_vref": "134",
+        "actual_distance": "3900",
+        "factored_distance": "6500"
+      },
+      "runway": [
+        {
+          "identifier": "06",
+          "length_lda": "13123"
+        },
+        {
+          "identifier": "24",
+          "length_lda": "12467"
+        }
+      ]
+    }
   }
 }

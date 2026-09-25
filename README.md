@@ -1,25 +1,22 @@
 # SimBrief OFP widget for //42 Flow
 
-[![CI](https://github.com/amosgeva/p42-util-flow-wasabidad-simbrief/actions/workflows/ci.yml/badge.svg)](https://github.com/amosgeva/p42-util-flow-wasabidad-simbrief/actions/workflows/ci.yml)
+[![CI](https://github.com/amosgeva/p42-util-flow-simbrief/actions/workflows/ci.yml/badge.svg)](https://github.com/amosgeva/p42-util-flow-simbrief/actions/workflows/ci.yml)
 
 A free [Parallel 42 Flow](https://parallel42.com/) widget for Microsoft Flight Simulator 2024 (it also runs in MSFS 2020). It shows your latest [SimBrief](https://www.simbrief.com/) OFP in a small window you can drag anywhere in the sim, so you don't need to alt-tab to a browser or tablet.
 
 ## What it shows
 
-| Row | Values |
-|---|---|
-| SimBrief | When the OFP was generated (UTC and how long ago), AIRAC cycle |
-| Flight | Flight number, aircraft, block time, distance |
-| Departure | Airport, runway, elevation, QNH |
-| Arrival | Airport, runway, elevation, QNH, alternate |
-| Altitude | Initial cruise level, tropopause, transition altitude(s) |
-| Cruise | Average wind, wind component, ISA deviation, cost index |
-| Load | Passengers, cargo, payload |
-| Weight | Estimated ZFW, TOW and landing weight |
-| Fuel | Block fuel, reserve, reserve + alternate |
-| Route | Full route from runway to runway, colour-coded by SID, STAR, airway, navaid and coordinate |
+The header shows the callsign, aircraft and airports, a badge with the OFP's age (green under 12 hours, amber under 24, red after that), and buttons to reload the OFP, copy the route and close the window. Below it are five tabs:
 
-QNH comes from the sim: from its METAR for the airport, or, while your aircraft is within 10 nm of the airport, from the sim's pressure at the aircraft. If neither is available, the widget shows the QNH from the METAR saved in your OFP and marks it `ofp`.
+| Tab | What's on it |
+|---|---|
+| Overview | Departure and arrival with runway, QNH, elevation, transition altitude and scheduled times; cruise level, block time, distance and cost index; block fuel split into its parts; ZFW, TOW and landing weight against their limits, amber within 3% of a limit and red above it |
+| Fuel & Weights | The full fuel plan, from taxi to planned landing fuel, and passengers, cargo, payload, OEW and the three weights against their limits |
+| Route | The route from runway to runway, colour-coded by SID, STAR, airway, navaid and coordinate; SID and STAR names, distances, initial cruise and planned level changes; buttons to copy the route or the ATC flight plan, open the OFP PDF and open SimBrief |
+| Weather | The METARs saved in the OFP for departure, arrival and alternate, with each airport's QNH |
+| Perf | Takeoff speeds, flaps, thrust and runway data, and landing Vref, flaps, brakes and distances, when SimBrief calculated them for your aircraft; cruise speed, winds, ISA deviation and tropopause |
+
+QNH comes from the sim: from its METAR for the airport, or, while your aircraft is within 10 nm of the airport, from the sim's pressure at the aircraft. Those values are marked `LIVE`. If neither is available, the widget shows the QNH from the METAR saved in your OFP and marks it `OFP`.
 
 The last OFP is saved, so it appears instantly when you open the window, even offline, while the widget fetches the newest one.
 
@@ -31,7 +28,7 @@ The last OFP is saved, so it appears instantly when you open the window, even of
 
 ## Installation
 
-1. Download the latest zip from [Releases](https://github.com/amosgeva/p42-util-flow-wasabidad-simbrief/releases).
+1. Download the latest zip from [Releases](https://github.com/amosgeva/p42-util-flow-simbrief/releases).
 2. Quit the sim.
 3. Extract the zip into your Community folder. You should end up with `Community\p42-util-flow-wasabidad-simbrief\manifest.json`.
 4. Start the sim, open the Flow wheel editor and add the **SimBrief** widget from the COMMUNITY category to your wheel.
@@ -45,15 +42,19 @@ The last OFP is saved, so it appears instantly when you open the window, even of
 
 If you chose a different location when installing the sim, open `UserCfg.opt` (one folder above `Packages` in the paths above) and look for the line starting with `InstalledPackagesPath`. The Community folder is inside that path.
 
-### Updating from 1.3
+### Updating from an earlier version
 
-Delete the old `p42-util-flow-wasabidad-simbrief` folder from your Community folder, then install the new one. The package and widget IDs are unchanged, so the widget should keep its place on your wheel and your settings. The window opens at a new default position once.
+1. Quit the sim, delete the old `p42-util-flow-wasabidad-simbrief` folder from your Community folder, and install the new one.
+2. Start the sim, open the Flow wheel editor, **remove the SimBrief tile from your wheel and add it again** from the COMMUNITY category.
+3. Set your SimBrief ID again in the new tile's settings (or type `simbrief id <your id>` in Otto), along with any other settings you had changed.
+
+Flow gives every tile its own copy of the widget and its own settings, so a tile added before the update keeps running the old version until you replace it, and the new tile starts with default settings. The window opens at a new default position once.
 
 ## Usage
 
 1. Set your SimBrief ID: open the widget settings in the Flow wheel editor, or type `simbrief id <your id>` in the Otto search bar. You can use your SimBrief username or your numeric Pilot ID (shown in your SimBrief account settings). The Pilot ID is the most reliable.
 2. Click the tile on the Flow wheel to open the window. Each time it opens, it loads your latest OFP.
-3. Drag the window to move it. Scroll over it to change the text size. Double-click it to close it.
+3. Drag the title bar to move the window. Scroll over the window to change the text size. Close it with the X button, by double-clicking the title bar, or by clicking the tile again.
 
 ### Otto search commands
 
@@ -73,18 +74,18 @@ Delete the old `p42-util-flow-wasabidad-simbrief` folder from your Community fol
 | Route colorize | on | Colour SIDs, STARs, airways, navaids and coordinates in the route |
 | Kg as tonne (mt) | off | Show weights planned in kg as metric tons, e.g. `65.0 mt` |
 | Close flow wheel | on | Close the Flow wheel after opening or closing the window |
-
-To change the route colours, edit the constants at the top of [`src/code.js`](src/code.js) and rebuild (see [Development](#development)).
+| Route color: SID, STAR, airways, navaids, coordinates | pastel colours | The colour for each kind of route item |
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | `Error: Unknown UserID` | Check the ID in the widget settings. If you use your username, try your numeric Pilot ID instead. |
-| The OFP is from an old flight | Generate a new flight on SimBrief, then reopen the window or type `simbrief refresh`. The first row shows when the OFP was generated. |
-| QNH is marked `ofp` | The sim had no QNH for that airport, so the value comes from the METAR saved in your OFP and may be out of date. Departure QNH switches to the sim's value while you are at the airport. |
-| `update failed: ...` next to the date | The window still shows your saved OFP. The message says why the latest one couldn't be loaded, for example no internet connection. |
+| The OFP is from an old flight | Generate a new flight on SimBrief, then press the reload button or type `simbrief refresh`. The badge in the header shows the OFP's age. |
+| QNH is marked `OFP` | The sim had no QNH for that airport, so the value comes from the METAR saved in your OFP and may be out of date. Departure QNH switches to the sim's value while you are at the airport. |
+| `Update failed: ...` under the tabs | The window still shows your saved OFP. The message says why the latest one couldn't be loaded, for example no internet connection. |
 | The text is too small or too large | Scroll the mouse wheel over the window. |
+| The Perf tab has no takeoff or landing data | SimBrief only calculates takeoff and landing performance for supported aircraft, when it's enabled in the flight planning options. |
 
 ## Development
 

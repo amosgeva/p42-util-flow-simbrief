@@ -1,9 +1,9 @@
-SIMBRIEF OFP WIDGET FOR //42 FLOW - v1.4.0
+SIMBRIEF OFP WIDGET FOR //42 FLOW - v2.0.0
 
-Shows your latest SimBrief OFP (flight, airports, runways, QNH, altitudes, winds, load, weights, fuel and route) in a draggable window inside the sim.
+Shows your latest SimBrief OFP in a draggable window inside the sim, with tabs for the overview, fuel & weights, route, weather and takeoff/landing performance.
 
-Original widget by wasabidad. Version 1.4 by Amos Geva, with the original author's permission.
-Source code, issues and full changelog: https://github.com/amosgeva/p42-util-flow-wasabidad-simbrief
+Original widget by wasabidad. Versions 1.4 and later by Amos Geva, with the original author's permission.
+Source code, issues and full changelog: https://github.com/amosgeva/p42-util-flow-simbrief
 Not affiliated with Parallel 42, Navigraph/SimBrief or Microsoft.
 
 WELCOME! This widget was created by a //42 Flow PRO user. Pro is a platform for power users. With Pro and basic JavaScript knowledge, you can create custom widgets and share them! Want to learn more?
@@ -34,7 +34,9 @@ Not found?
 If you moved your packages during installation, open UserCfg.opt (in the folder one level above "Packages" in the paths above) and look for the line starting with InstalledPackagesPath. Your Community folder is inside that path.
 
 2: Extract the contents of this downloaded widget into your Community folder. You should end up with Community\p42-util-flow-wasabidad-simbrief\manifest.json.
-   Updating from v1.3? Delete the old p42-util-flow-wasabidad-simbrief folder first.
+   Updating from an earlier version? Delete the old p42-util-flow-wasabidad-simbrief folder first. After starting the sim,
+   remove the SimBrief tile from your wheel and add it again: each tile keeps its own copy of the widget, so an old tile
+   keeps running the old version. Then set your SimBrief ID again; the new tile starts with default settings.
 
 3: Load into your sim, open Flow, and you'll find imported content in the COMMUNITY directory within the Editor mode.
 
@@ -42,11 +44,20 @@ USAGE:
 
 - Set your SimBrief username or numeric Pilot ID in the widget settings (the Pilot ID is the most reliable), or type "simbrief id <name>" in the Otto search bar.
 - Click the tile to open or close the OFP window. Each time it opens it loads your latest OFP; the last one is shown right away while it loads, even offline.
-- Drag the window to move it, scroll over it to change the text size, double-click it to close it.
-- QNH comes from the sim (its METAR, or its pressure while you are at the airport). Values marked "ofp" come from the METAR saved in the OFP.
+- Drag the title bar to move the window, scroll over it to change the text size, close it with the X button or by double-clicking the title bar.
+- The header buttons reload the OFP, copy the route and close the window. The Route tab can also copy the ATC flight plan and open the OFP PDF.
+- QNH marked LIVE comes from the sim (its METAR, or its pressure while you are at the airport). QNH marked OFP comes from the METAR saved in the OFP.
+- Route colours can be changed in the widget settings.
 - Otto commands: simbrief | simbrief on | simbrief off | simbrief refresh | simbrief id <name>
 
 CHANGELOG:
+
+v2.0.0
+- New: redesigned window with a header (flight, OFP age, reload / copy / close buttons) and tabs: Overview, Fuel & Weights, Route, Weather, Perf.
+- New: full fuel plan, weights against their limits with warnings, SID/STAR and planned level changes, OFP METARs, takeoff and landing performance.
+- New: copy the route or ATC flight plan, open the OFP PDF, open SimBrief.
+- New: route colour settings; route colours now use SimBrief's navlog.
+- Changed: double-click closes the window only on the title bar.
 
 v1.4.0
 - Fixed: errors now show the real reason (for example SimBrief's "Unknown UserID") instead of always "Failed to fetch OFP".
