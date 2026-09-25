@@ -9,7 +9,7 @@ const { JSDOM } = require('jsdom');
 const acorn = require('acorn');
 
 const root = path.resolve(__dirname, '..');
-const pkg = path.basename(root);
+const pkg = path.basename(fs.readdirSync(path.join(root, 'Flow', 'templates')).filter((f) => f.endsWith('.json'))[0], '.json');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 const params = JSON.parse(fs.readFileSync(path.join(root, 'Flow', 'templates', pkg + '.json'), 'utf8')).scripts[0].params;
 const fixture = (name) => fs.readFileSync(path.join(__dirname, 'fixtures', name), 'utf8');
