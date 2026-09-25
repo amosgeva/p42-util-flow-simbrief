@@ -46,7 +46,7 @@ A free widget for Parallel 42 Flow that shows your latest SimBrief flight plan i
 3. Start the sim, open the Flow wheel editor and add the SimBrief widget from the COMMUNITY category.
 4. Set your SimBrief username or numeric Pilot ID in the widget settings, or type `simbrief id <your id>` in the Otto search bar. The Pilot ID is the most reliable.
 
-Updating from an earlier version: delete the old `p42-util-flow-wasabidad-simbrief` folder, install this one, then **remove the SimBrief tile from your Flow wheel and add it again**. Each tile keeps its own copy of the widget, so an old tile keeps running the old version.
+Updating from an earlier version: delete the old `p42-util-flow-wasabidad-simbrief` folder, install this one, then **remove the SimBrief tile from your Flow wheel and add it again**. Each tile keeps its own copy of the widget, so an old tile keeps running the old version. Then set your SimBrief ID again, because the new tile starts with default settings.
 
 **Credits**
 

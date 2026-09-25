@@ -46,8 +46,9 @@ If you chose a different location when installing the sim, open `UserCfg.opt` (o
 
 1. Quit the sim, delete the old `p42-util-flow-wasabidad-simbrief` folder from your Community folder, and install the new one.
 2. Start the sim, open the Flow wheel editor, **remove the SimBrief tile from your wheel and add it again** from the COMMUNITY category.
+3. Set your SimBrief ID again in the new tile's settings (or type `simbrief id <your id>` in Otto), along with any other settings you had changed.
 
-Flow gives every tile its own copy of the widget, so a tile added before the update keeps running the old version until you replace it. If the new tile doesn't show your OFP, set your SimBrief ID again in its settings. The window opens at a new default position once.
+Flow gives every tile its own copy of the widget and its own settings, so a tile added before the update keeps running the old version until you replace it, and the new tile starts with default settings. The window opens at a new default position once.
 
 ## Usage
 

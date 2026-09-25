@@ -36,7 +36,7 @@ If you moved your packages during installation, open UserCfg.opt (in the folder 
 2: Extract the contents of this downloaded widget into your Community folder. You should end up with Community\p42-util-flow-wasabidad-simbrief\manifest.json.
    Updating from an earlier version? Delete the old p42-util-flow-wasabidad-simbrief folder first. After starting the sim,
    remove the SimBrief tile from your wheel and add it again: each tile keeps its own copy of the widget, so an old tile
-   keeps running the old version.
+   keeps running the old version. Then set your SimBrief ID again; the new tile starts with default settings.
 
 3: Load into your sim, open Flow, and you'll find imported content in the COMMUNITY directory within the Editor mode.
 
