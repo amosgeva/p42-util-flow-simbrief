@@ -1,0 +1,5 @@
+node_modules/
+dist/
+
+# Local AI assistant rules
+.github/instructions/codacy.instructions.md

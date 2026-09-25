@@ -1,0 +1,64 @@
+{
+  "fetch": { "userid": "000000", "static_id": {}, "status": "Success" },
+  "params": {
+    "request_id": "000000001",
+    "user_id": "000000",
+    "time_generated": "1786793700",
+    "airac": "2608",
+    "units": "kgs"
+  },
+  "general": {
+    "icao_airline": "TST",
+    "flight_number": "414",
+    "costindex": "20",
+    "initial_altitude": "35000",
+    "avg_temp_dev": "-3",
+    "avg_tropopause": "38947",
+    "avg_wind_comp": "-12",
+    "avg_wind_dir": "246",
+    "avg_wind_spd": "028",
+    "route_distance": "302",
+    "route": "DET1J DET L6 DVR UL9 KONAN UL607 REMBA 5030N00500E BENUX2A"
+  },
+  "origin": {
+    "icao_code": "EGLL",
+    "iata_code": "LHR",
+    "elevation": "83",
+    "pos_lat": "51.477500",
+    "pos_long": "-0.461389",
+    "trans_alt": "6000",
+    "plan_rwy": "09R",
+    "metar": "EGLL 151120Z AUTO 01008KT 300V050 9999 FEW038 26/14 Q1017"
+  },
+  "destination": {
+    "icao_code": "ELLX",
+    "iata_code": "LUX",
+    "elevation": "1234",
+    "pos_lat": "49.623333",
+    "pos_long": "6.204444",
+    "trans_alt": "5000",
+    "plan_rwy": "24",
+    "metar": "ELLX 151120Z 24012KT 9999 SCT030 22/12 Q0998 NOSIG"
+  },
+  "alternate": {
+    "icao_code": "EDFH",
+    "iata_code": "HHN",
+    "elevation": "1649",
+    "metar": "EDFH 151120Z 25010KT CAVOK 23/11 Q1016"
+  },
+  "aircraft": { "icaocode": "A320" },
+  "fuel": {
+    "plan_ramp": "5416",
+    "reserve": "1112",
+    "alternate_burn": "1009"
+  },
+  "times": { "sched_block": "4800" },
+  "weights": {
+    "pax_count": "150",
+    "cargo": "3842",
+    "payload": "15749",
+    "est_zfw": "59778",
+    "est_tow": "65044",
+    "est_ldw": "62674"
+  }
+}

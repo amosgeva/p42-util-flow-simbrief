@@ -1,0 +1,88 @@
+#p42_simbrief {
+  max-width:      680px;
+    position: absolute;
+     display: none;
+     float: left;
+    background-color: rgba(0,0,0,0.6);
+    box-shadow: 0 0 0.2em rgba(0,0,0,0.1), 0 0.2em 1.6em rgba(0,0,0,0.2);
+    border-radius: 0.6em;
+    overflow: hidden;
+    pointer-events: all;
+    transition: background-color 0.1s ease-out, opacity 0.2s ease-out;
+}
+
+ #p42_simbrief > .error_div_class {
+  margin: 0.4em;
+  padding: 0.4em;
+  display: none;
+  float: left;
+  color: yellow;
+}
+#p42_simbrief > .main_div_class {
+      display: none;
+  float: left;
+}
+#p42_simbrief.dragging {
+    background-color: rgba(0,0,0,0.5);
+}
+
+#p42_simbrief .lab_class {
+  margin: 0.3em;
+  padding: 0.3em;
+  font-weight: normal;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+  color: skyblue;
+}
+
+#p42_simbrief .val_class { 
+  display: inline-block;
+  margin: 0.2em;
+  padding: 0.2em;
+  font-weight: normal;
+  text-align: left;
+  color: lightyellow;
+  align-items: baseline;
+}
+
+#p42_simbrief .join_class {
+  display: inline;
+  margin: 0.5em;
+  padding: 0.2em;
+  font-weight: normal;
+  text-align: center;
+  color: lightgrey;
+  align-items: baseline;
+}
+
+  #p42_simbrief .pre_class {
+  display: inline;
+  margin: 0.1em;
+  padding: 0.1em;
+  font-weight: normal;
+  text-align: left;
+  color: lightgrey;
+  align-items: baseline;
+}
+
+
+/* "refreshing..." / "update failed: ..." next to the OFP time */
+#p42_simbrief .status_class {
+  display: inline;
+  margin-left: 0.5em;
+  font-style: italic;
+  color: orange;
+}
+
+/* marks a value taken from the OFP instead of the live sim weather */
+#p42_simbrief .tag_class {
+  font-size: 0.75em;
+  color: darkgray;
+}
+
+/* keep each label with its value, unit and tag, e.g. "qnh 1022 hPa ofp"; rows wrap only between pairs */
+#p42_simbrief .pair_class,
+#p42_simbrief .val_class [data-f]:not([data-f="route"]):not([data-f="status"]) {
+  white-space: nowrap;
+}

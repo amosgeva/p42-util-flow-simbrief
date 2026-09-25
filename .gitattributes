@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Shipped to players who may open it in old Notepad
+ReadMe.txt text eol=crlf
+*.jpg binary
+*.png binary
+*.zip binary

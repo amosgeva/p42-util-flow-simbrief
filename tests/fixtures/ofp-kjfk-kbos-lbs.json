@@ -1,0 +1,62 @@
+{
+  "fetch": { "userid": "000000", "static_id": {}, "status": "Success" },
+  "params": {
+    "request_id": "000000002",
+    "user_id": "000000",
+    "time_generated": "1786800000",
+    "airac": "2608",
+    "units": "lbs"
+  },
+  "general": {
+    "icao_airline": {},
+    "flight_number": {},
+    "costindex": "35",
+    "initial_altitude": "17000",
+    "avg_temp_dev": "4",
+    "avg_tropopause": {},
+    "avg_wind_comp": "15",
+    "avg_wind_dir": "310",
+    "avg_wind_spd": "022",
+    "route_distance": "187",
+    "route": "DCT MERIT ROBUC3"
+  },
+  "origin": {
+    "icao_code": "KJFK",
+    "iata_code": "JFK",
+    "elevation": "13",
+    "pos_lat": "40.639751",
+    "pos_long": "-73.778925",
+    "trans_alt": "18000",
+    "plan_rwy": "31L",
+    "metar": "KJFK 151151Z 31012KT 10SM FEW250 24/09 A3012 RMK AO2 SLP199"
+  },
+  "destination": {
+    "icao_code": "KBOS",
+    "iata_code": "BOS",
+    "elevation": "20",
+    "pos_lat": "42.364347",
+    "pos_long": "-71.005181",
+    "trans_alt": "18000",
+    "plan_rwy": "22L",
+    "metar": "KBOS 151154Z 29010KT 10SM CLR 22/07 A3008 RMK AO2"
+  },
+  "alternate": [
+    { "icao_code": "KPVD", "iata_code": "PVD", "elevation": "55", "metar": {} },
+    { "icao_code": "KBDL", "iata_code": "BDL", "elevation": "173", "metar": {} }
+  ],
+  "aircraft": { "icaocode": "C680" },
+  "fuel": {
+    "plan_ramp": "5200",
+    "reserve": "1150",
+    "alternate_burn": {}
+  },
+  "times": { "sched_block": "3720" },
+  "weights": {
+    "pax_count": "6",
+    "cargo": "0",
+    "payload": "1200",
+    "est_zfw": "21400",
+    "est_tow": "26400",
+    "est_ldw": "23500"
+  }
+}

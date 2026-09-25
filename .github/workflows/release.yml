@@ -1,0 +1,31 @@
+name: Release
+
+# Push a tag like v1.4.0 to create a draft GitHub release with the Community-folder zip.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tag matches manifest version
+        run: test "v$(node -p "require('./manifest.json').package_version")" = "$GITHUB_REF_NAME"
+      - run: npm run check
+      - run: npm test
+      - run: npm run package
+      - name: Release notes from CHANGELOG.md
+        run: awk -v v="${GITHUB_REF_NAME#v}" '/^## \[/ { p = index($0, "[" v "]") > 0; next } p' CHANGELOG.md > notes.md
+      - name: Create release
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes-file notes.md --draft
+        env:
+          GH_TOKEN: ${{ github.token }}
