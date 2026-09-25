@@ -1,5 +1,9 @@
 {
-  "fetch": { "userid": "000000", "static_id": {}, "status": "Success" },
+  "fetch": {
+    "userid": "000000",
+    "static_id": {},
+    "status": "Success"
+  },
   "params": {
     "request_id": "000000002",
     "user_id": "000000",
@@ -41,16 +45,30 @@
     "metar": "KBOS 151154Z 29010KT 10SM CLR 22/07 A3008 RMK AO2"
   },
   "alternate": [
-    { "icao_code": "KPVD", "iata_code": "PVD", "elevation": "55", "metar": {} },
-    { "icao_code": "KBDL", "iata_code": "BDL", "elevation": "173", "metar": {} }
+    {
+      "icao_code": "KPVD",
+      "iata_code": "PVD",
+      "elevation": "55",
+      "metar": {}
+    },
+    {
+      "icao_code": "KBDL",
+      "iata_code": "BDL",
+      "elevation": "173",
+      "metar": {}
+    }
   ],
-  "aircraft": { "icaocode": "C680" },
+  "aircraft": {
+    "icaocode": "C680"
+  },
   "fuel": {
     "plan_ramp": "5200",
     "reserve": "1150",
     "alternate_burn": {}
   },
-  "times": { "sched_block": "3720" },
+  "times": {
+    "sched_block": "3720"
+  },
   "weights": {
     "pax_count": "6",
     "cargo": "0",
@@ -58,5 +76,7 @@
     "est_zfw": "21400",
     "est_tow": "26400",
     "est_ldw": "23500"
-  }
+  },
+  "tlr": {},
+  "navlog": {}
 }

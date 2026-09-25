@@ -8,7 +8,7 @@ SimBrief OFP widget for //42 Flow
 
 ## Short description
 
-Your latest SimBrief OFP in a draggable in-sim window: runways, live QNH, cruise level, weights, fuel and a colour-coded route.
+Your latest SimBrief OFP in a tabbed in-sim window: live QNH, fuel plan, weight limits, colour-coded route, METARs and takeoff/landing performance.
 
 ## Description
 
@@ -16,23 +16,22 @@ A free widget for Parallel 42 Flow that shows your latest SimBrief flight plan i
 
 **What it shows**
 
-- Flight number, aircraft, block time and distance
-- Departure and arrival airport, runway, elevation and QNH, plus the alternate
-- Initial cruise level, tropopause and transition altitudes
-- Average wind, wind component, ISA deviation and cost index
-- Passengers, cargo, payload and estimated ZFW / TOW / landing weight
-- Block fuel, reserve and reserve + alternate fuel
-- The full route, colour-coded by SID, STAR, airway, navaid and coordinate
-- When the OFP was generated, so you can tell if it's an old plan
+- **Header:** callsign, aircraft, departure › arrival, and how old the OFP is (green, amber or red)
+- **Overview:** runways, QNH, elevation and scheduled times; cruise level, block time, distance and cost index; block fuel split into its parts; ZFW / TOW / LW against their limits, with a warning near a limit
+- **Fuel & Weights:** the full fuel plan and all weights
+- **Route:** the colour-coded route with SID, STAR and planned level changes
+- **Weather:** the OFP METARs for departure, arrival and alternate
+- **Perf:** takeoff speeds, flaps and thrust, landing Vref and distances (when SimBrief calculated them), and cruise data
 
 **Features**
 
 - QNH from the sim (its METAR, or its pressure while you're at the airport), with the OFP value as a fallback
 - Your last OFP appears instantly, even offline, while the newest one loads
 - The wheel tile shows your destination and whether the plan loaded
+- Copy the route or the ATC flight plan to the clipboard, open the OFP PDF
 - Otto search commands: `simbrief`, `simbrief refresh`, `simbrief id <name>`, `simbrief on` / `off`
-- Drag the window anywhere, scroll to resize the text, double-click to close
-- Optional metric tons display and route colours
+- Drag the window anywhere, scroll to resize the text
+- Optional metric tons display, and route colours you can change in the settings
 
 **Requirements**
 
@@ -47,16 +46,23 @@ A free widget for Parallel 42 Flow that shows your latest SimBrief flight plan i
 3. Start the sim, open the Flow wheel editor and add the SimBrief widget from the COMMUNITY category.
 4. Set your SimBrief username or numeric Pilot ID in the widget settings, or type `simbrief id <your id>` in the Otto search bar. The Pilot ID is the most reliable.
 
-Updating from 1.3: delete the old `p42-util-flow-wasabidad-simbrief` folder first, then install this one.
+Updating from an earlier version: delete the old `p42-util-flow-wasabidad-simbrief` folder first, then install this one.
 
 **Credits**
 
-Original widget by wasabidad. Version 1.4 by Amos Geva, with the original author's permission.
+Original widget by wasabidad. Versions 1.4 and later by Amos Geva, with the original author's permission.
 Source code, issue tracker and full changelog: https://github.com/amosgeva/p42-util-flow-wasabidad-simbrief
 
 Not affiliated with Parallel 42, Navigraph/SimBrief or Microsoft.
 
 ## Changelog (for the version field)
+
+**2.0.0**
+
+- New: tabbed window with a header bar: Overview, Fuel & Weights, Route, Weather, Perf.
+- New: full fuel plan, weight limits with warnings, SID/STAR and planned level changes, OFP METARs, takeoff and landing performance.
+- New: copy the route or ATC flight plan, open the OFP PDF.
+- New: route colour settings; route colours now use SimBrief's navlog.
 
 **1.4.0**
 

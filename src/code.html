@@ -1,97 +1,40 @@
-<div id="p42_simbrief" data-dragtarget="p42_simbrief_window" data-dragarea="p42_simbrief_window" data-defaultx="30" data-defaulty="10">
-    <div class="error_div_class">
-        <span data-f="errormsg">...</span>
-    </div>
-    <div class="main_div_class">
-        <table>
-            <tr>
-                <td class="lab_class">SimBrief</td>
-                <td class="val_class">
-                    <span data-f="ofptime">--</span>
-                    <span class="pair_class"><span class="pre_class">airac</span> <span data-f="airac">--</span></span>
-                    <span class="status_class" data-f="status"></span>
-                </td>
-            </tr>
-            <tr>
-                <td class="lab_class">Flight</td>
-                <td class="val_class">
-                    <span data-f="flightno">--</span>
-                    <span class="pair_class"><span class="pre_class">-</span> <span data-f="aircraft">--</span></span>
-                    <span class="pair_class"><span class="pre_class">time</span> <span data-f="time">--</span></span>
-                    <span class="pair_class"><span class="pre_class">dist</span> <span data-f="distance">--</span></span>      
-                </td>
-            </tr>
-            <tr>
-                <td class="lab_class">Departure</td>
-                <td class="val_class">
-                    <span data-f="dep_airport">--</span>
-                    <span class="pair_class"><span class="pre_class">rwy</span> <span data-f="dep_rwy">--</span></span>
-                    <span class="pair_class"><span class="pre_class">elev</span> <span data-f="dep_elev">--</span></span>
-                    <span class="pair_class"><span class="pre_class">qnh</span> <span data-f="dep_qnh">--</span></span>
-                </td>
-            </tr>
-            <tr>
-                <td class="lab_class">Arrival</td>
-                <td class="val_class">
-                    <span data-f="arr_airport">--</span>
-                    <span class="pair_class"><span class="pre_class">rwy</span> <span data-f="arr_rwy">--</span></span>
-                    <span class="pair_class"><span class="pre_class">elev</span> <span data-f="arr_elev">--</span></span>
-                    <span class="pair_class"><span class="pre_class">qnh</span> <span data-f="arr_qnh">--</span></span>
-                    <span class="pair_class"><span class="pre_class">altn</span> <span data-f="alt_airport">--</span></span>
-                </td>
-            </tr>
-            <tr>
-                <td class="lab_class">Altitude</td>
-                <td class="val_class">
-                    <span class="pair_class"><span class="pre_class">crz</span> <span data-f="crz_alt">--</span></span>
-                    <span class="pair_class"><span class="pre_class">trop</span> <span data-f="tropo_alt">--</span></span>
-                    <span class="pair_class"><span class="pre_class">ta</span> <span data-f="trans_alt">--</span></span>
-                </td>
-            </tr>
-            <tr>
-                <td class="lab_class">Cruise</td>
-                <td class="val_class">
-                    <span class="pair_class"><span class="pre_class">wind</span> <span data-f="avg_wind">--</span></span>
-                    <span class="pair_class"><span class="pre_class">w/c</span> <span data-f="wind_comp">--</span></span>
-                    <span class="pair_class"><span class="pre_class">isa</span> <span data-f="wind_isa">--</span></span>
-                    <span class="pair_class"><span class="pre_class">ci</span> <span data-f="costindex">--</span></span>
-                </td>   
-            </tr>
-            <tr>
-                <td class="lab_class">Load</td>
-                <td class="val_class">
-                    <span class="pair_class"><span class="pre_class">pax</span> <span data-f="pax">--</span></span>
-                    <span class="pair_class"><span class="pre_class">cargo</span> <span data-f="cargo">--</span></span>
-                     <span class="pair_class"><span class="pre_class">payload</span> <span data-f="payload">--</span></span>
-                </td>
-            </tr>    
-            <tr>
-                <td class="lab_class">Weight</td>
-                <td class="val_class">
-                    <span class="pair_class"><span class="pre_class">zfw</span> <span data-f="est_zfw">--</span></span>
-                    <span class="pair_class"><span class="pre_class">tow</span> <span data-f="est_tow">--</span></span>
-                     <span class="pair_class"><span class="pre_class">lw</span> <span data-f="est_ldw">--</span></span>
-                </td>
-            </tr>
-             <tr>
-                <td class="lab_class">Fuel</td>
-                <td class="val_class">
-                    <span class="pair_class"><span class="pre_class">block</span> <span data-f="plan_ramp">--</span></span>
-                    <!---
-                    <span class="pair_class"><span class="pre_class">burn</span> <span data-f="enroute_burn">--</span></span>
-                    -->
-                    <span class="pair_class"><span class="pre_class">res&#40;+altn&#41;</span> <span data-f="reserve_fuel">--</span>
-                    &#40;<span data-f="reserve_alt_fuel">--</span>&#41;</span>
-                </td>
-            </tr>
-           
-            <tr>
-            <td class="lab_class" >Route</td>
-            <td class="val_class"><span data-f="route">-----</span>
-            </td>
-            </tr>
-        
-        </table>
+<div id="p42_simbrief" data-dragtarget="p42_simbrief_window" data-defaultx="30" data-defaulty="10">
+    <div class="sb_header">
+        <div class="sb_title" data-dragarea="p42_simbrief_window">
+            <span class="sb_callsign" data-f="callsign">SimBrief</span>
+            <span class="sb_type" data-f="aircraft"></span>
+            <span class="sb_citypair" data-f="citypair"></span>
         </div>
-    
+        <span class="sb_badge" data-f="badge"></span>
+        <span class="sb_btn" data-action="refresh" data-f="refresh_btn">
+            <svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95"/><polyline points="19 4 19 8 15 8"/></svg>
+        </span>
+        <span class="sb_btn" data-action="copy_route" data-f="copy_btn">
+            <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        </span>
+        <span class="sb_btn" data-action="close">
+            <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </span>
     </div>
+
+    <div class="sb_message" data-f="message_box">
+        <div data-f="message">...</div>
+        <span class="sb_pill" data-action="refresh" data-f="retry">Try again</span>
+    </div>
+
+    <div class="sb_main" data-f="main">
+        <div class="sb_tabs">
+            <span class="sb_tab" data-action="tab" data-tab="overview">Overview</span>
+            <span class="sb_tab" data-action="tab" data-tab="fuel">Fuel &amp; Weights</span>
+            <span class="sb_tab" data-action="tab" data-tab="route">Route</span>
+            <span class="sb_tab" data-action="tab" data-tab="weather">Weather</span>
+            <span class="sb_tab" data-action="tab" data-tab="perf">Perf</span>
+        </div>
+        <div class="sb_status" data-f="status"></div>
+        <div class="sb_page" data-page="overview"></div>
+        <div class="sb_page" data-page="fuel"></div>
+        <div class="sb_page" data-page="route"></div>
+        <div class="sb_page" data-page="weather"></div>
+        <div class="sb_page" data-page="perf"></div>
+    </div>
+</div>

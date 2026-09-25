@@ -3,9 +3,33 @@
 All notable changes to this widget are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - Unreleased
+
+### Added
+
+- A redesigned window with a header bar and five tabs:
+  - **Header:** callsign, aircraft, departure › arrival, an OFP age badge (green under 12 hours, amber under 24, red after that), and buttons to reload, copy the route and close.
+  - **Overview:** departure and arrival with runway, live QNH, elevation, transition altitude and scheduled times; cruise level, block time, distance and cost index; block fuel split into trip, contingency, alternate, reserve, extra and taxi; ZFW, TOW and landing weight against their structural limits, turning amber within 3% of a limit and red above it.
+  - **Fuel & Weights:** the full fuel plan (taxi, trip, contingency, alternate, final reserve, ETOPS, extra, block, minimum and planned takeoff, planned landing) and weights (passengers, cargo, payload, OEW, ZFW, TOW and LW against their limits).
+  - **Route:** the colour-coded route with a colour legend, the SID and STAR, route and air distance, initial cruise level and planned level changes, and buttons to copy the route or the ATC flight plan, open the OFP PDF and open SimBrief.
+  - **Weather:** the METARs saved in the OFP for departure, arrival and alternate, with the QNH for each marked `LIVE` or `OFP`.
+  - **Perf:** takeoff speeds, flaps, thrust and runway data, and landing Vref, flaps, brakes and distances, when SimBrief calculated them; cruise speed, winds, ISA deviation and tropopause always.
+- Route colour settings for SIDs, STARs, airways, navaids and coordinates.
+- Live QNH for the alternate airport.
+- The window remembers the last tab you opened.
+
+### Changed
+
+- Route colours now come from the fix types and airways in SimBrief's navlog, so waypoints, navaids and coordinates are coloured correctly. OFPs without a navlog use the old pattern matching.
+- Double-click closes the window only on the title bar, so quick clicks on tabs and buttons don't close it. The close button replaces the "Double-click to close" hint.
+- Errors without a saved OFP show a "Try again" button.
+- Weights of 10,000 and more are shown with thousands separators, e.g. `59,778 kg`.
+- An OFP saved by v1.4 is loaded again from SimBrief the first time v2 opens.
+
 ## [1.4.0] - Unreleased
 
 ### Fixed
+
 - Errors now show the real reason, such as SimBrief's "Error: Unknown UserID", a network problem or an unreadable response. Before, every failure showed "Failed to fetch OFP using simbrief id".
 - Slow SimBrief responses no longer show a false error. The timeout is now 15 seconds instead of 2.5, and a response that arrives after the timeout still fills the window.
 - The window no longer opens as an empty box after a sim restart or after `simbrief on`.
@@ -17,6 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Typos in messages.
 
 ### Added
+
 - Live QNH for departure and arrival, with units (hPa or inHg). It comes from the sim's METAR for the airport or, while the aircraft is within 10 nm of the airport, from the sim's pressure at the aircraft. When neither is available, the value from the OFP METAR is shown and marked `ofp`.
 - Arrival runway.
 - OFP generation time in UTC with its age, for example `15 Aug 11:35Z (3h ago)`.
@@ -27,11 +52,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Support for SimBrief plans that list more than one alternate (the first one is shown).
 
 ### Changed
+
 - The window opens at a default position (30% from the left, 10% from the top). The drag handle was renamed from the generic `w1`, so a position saved by earlier versions is reset once.
 - Changing the SimBrief ID clears the saved OFP and reloads after you stop typing.
 - `simbrief id <name>` is the only way to set the ID from Otto. The undocumented `simbrief <anything> <name>` form was removed.
 
 ### Development
+
 - The widget code now lives in `src/` and is packed into the Flow template with `npm run build`, which also regenerates `layout.json`.
 - `npm run package` builds a zip ready for the Community folder.
 - Automated tests run the widget against a mocked Flow API.

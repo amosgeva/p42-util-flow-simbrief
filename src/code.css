@@ -1,88 +1,376 @@
+/* SimBrief OFP widget v2. Coherent GT is Chrome 49: flexbox and CSS variables work, grid and flex `gap` don't. */
 #p42_simbrief {
-  max-width:      680px;
-    position: absolute;
-     display: none;
-     float: left;
-    background-color: rgba(0,0,0,0.6);
-    box-shadow: 0 0 0.2em rgba(0,0,0,0.1), 0 0.2em 1.6em rgba(0,0,0,0.2);
-    border-radius: 0.6em;
-    overflow: hidden;
-    pointer-events: all;
-    transition: background-color 0.1s ease-out, opacity 0.2s ease-out;
-}
+  --bg: rgba(14, 16, 20, 0.84);
+  --card: rgba(255, 255, 255, 0.045);
+  --line: rgba(255, 255, 255, 0.09);
+  --label: #6cb4ee;
+  --text: #f1ece3;
+  --muted: #9aa0a8;
+  --dim: #5f656d;
+  --accent: #4f8fe0;
+  --green: #4cc27a;
+  --amber: #e8a93a;
+  --red: #e5534b;
+  --purple: #9b72d0;
 
- #p42_simbrief > .error_div_class {
-  margin: 0.4em;
-  padding: 0.4em;
+  position: absolute;
   display: none;
-  float: left;
-  color: yellow;
-}
-#p42_simbrief > .main_div_class {
-      display: none;
-  float: left;
+  flex-direction: column;
+  width: 30em;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0.6em;
+  box-shadow: 0 0.2em 1.6em rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  pointer-events: all;
+  transition: background-color 0.1s ease-out, opacity 0.2s ease-out;
 }
 #p42_simbrief.dragging {
-    background-color: rgba(0,0,0,0.5);
+  background-color: rgba(14, 16, 20, 0.7);
 }
 
-#p42_simbrief .lab_class {
-  margin: 0.3em;
-  padding: 0.3em;
-  font-weight: normal;
-  text-align: left;
-  vertical-align: top;
+/* ---- header ---- */
+#p42_simbrief .sb_header {
+  display: flex;
+  align-items: center;
+  padding: 0.45em 0.5em 0.45em 0.8em;
+  border-bottom: 1px solid var(--line);
+}
+#p42_simbrief .sb_title {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  cursor: move;
   white-space: nowrap;
-  color: skyblue;
+  overflow: hidden;
 }
-
-#p42_simbrief .val_class { 
-  display: inline-block;
-  margin: 0.2em;
-  padding: 0.2em;
-  font-weight: normal;
-  text-align: left;
-  color: lightyellow;
-  align-items: baseline;
+#p42_simbrief .sb_callsign {
+  font-weight: bold;
+  font-size: 1em;
 }
-
-#p42_simbrief .join_class {
-  display: inline;
-  margin: 0.5em;
-  padding: 0.2em;
-  font-weight: normal;
-  text-align: center;
-  color: lightgrey;
-  align-items: baseline;
-}
-
-  #p42_simbrief .pre_class {
-  display: inline;
-  margin: 0.1em;
-  padding: 0.1em;
-  font-weight: normal;
-  text-align: left;
-  color: lightgrey;
-  align-items: baseline;
-}
-
-
-/* "refreshing..." / "update failed: ..." next to the OFP time */
-#p42_simbrief .status_class {
-  display: inline;
+#p42_simbrief .sb_type {
   margin-left: 0.5em;
-  font-style: italic;
-  color: orange;
+  font-size: 0.88em;
+  color: var(--muted);
 }
-
-/* marks a value taken from the OFP instead of the live sim weather */
-#p42_simbrief .tag_class {
-  font-size: 0.75em;
-  color: darkgray;
+#p42_simbrief .sb_citypair {
+  margin-left: 0.9em;
+  font-size: 1em;
+  font-weight: bold;
 }
-
-/* keep each label with its value, unit and tag, e.g. "qnh 1022 hPa ofp"; rows wrap only between pairs */
-#p42_simbrief .pair_class,
-#p42_simbrief .val_class [data-f]:not([data-f="route"]):not([data-f="status"]) {
+#p42_simbrief .sb_badge {
+  margin: 0 0.3em 0 0.5em;
+  padding: 0.1em 0.5em;
+  font-size: 0.8em;
+  border-radius: 0.3em;
   white-space: nowrap;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+#p42_simbrief .sb_badge:empty { display: none; }
+#p42_simbrief .sb_badge.fresh { color: var(--green); border-color: rgba(76, 194, 122, 0.5); background-color: rgba(76, 194, 122, 0.1); }
+#p42_simbrief .sb_badge.old { color: var(--amber); border-color: rgba(232, 169, 58, 0.5); background-color: rgba(232, 169, 58, 0.1); }
+#p42_simbrief .sb_badge.stale { color: var(--red); border-color: rgba(229, 83, 75, 0.5); background-color: rgba(229, 83, 75, 0.12); }
+#p42_simbrief .sb_badge.copied { color: var(--text); border-color: var(--accent); background-color: rgba(79, 143, 224, 0.2); }
+#p42_simbrief .sb_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-left: 0.15em;
+  border-radius: 0.3em;
+  cursor: pointer;
+}
+#p42_simbrief .sb_btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+#p42_simbrief .sb_btn.hidden {
+  display: none;
+}
+#p42_simbrief .sb_btn svg {
+  width: 1.05em;
+  height: 1.05em;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#p42_simbrief .sb_btn.spinning svg {
+  animation: sb_spin 0.9s linear infinite;
+}
+@keyframes sb_spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- message panel (no id, loading without a saved OFP, errors) ---- */
+#p42_simbrief .sb_message {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.9em;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+#p42_simbrief .sb_message b {
+  color: var(--label);
+  font-weight: normal;
+}
+#p42_simbrief .sb_message .sb_pill {
+  margin-top: 0.7em;
+}
+
+/* ---- tabs ---- */
+#p42_simbrief .sb_main {
+  display: none;
+  flex-direction: column;
+}
+#p42_simbrief .sb_tabs {
+  display: flex;
+  padding: 0 0.5em;
+  border-bottom: 1px solid var(--line);
+}
+#p42_simbrief .sb_tab {
+  padding: 0.55em 0.55em 0.45em 0.55em;
+  font-size: 0.9em;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#p42_simbrief .sb_tab:hover {
+  color: var(--text);
+}
+#p42_simbrief .sb_tab.active {
+  color: var(--text);
+  border-bottom-color: var(--label);
+}
+#p42_simbrief .sb_status {
+  display: none;
+  padding: 0.35em 0.8em;
+  font-size: 0.84em;
+  font-style: italic;
+  color: var(--amber);
+  background-color: rgba(232, 169, 58, 0.08);
+  border-bottom: 1px solid var(--line);
+}
+#p42_simbrief .sb_page {
+  display: none;
+  flex-direction: column;
+  padding: 0.5em;
+}
+#p42_simbrief .sb_page.active {
+  display: flex;
+}
+
+/* ---- building blocks ---- */
+#p42_simbrief .sb_row {
+  display: flex;
+}
+#p42_simbrief .sb_card {
+  flex: 1;
+  min-width: 0;
+  margin: 0.25em;
+  padding: 0.5em 0.6em;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.4em;
+}
+#p42_simbrief .sb_label {
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+#p42_simbrief .sb_label i {
+  font-style: normal;
+  color: var(--text);
+  letter-spacing: 0;
+  text-transform: none;
+  margin-left: 0.6em;
+  font-size: 1.15em;
+}
+#p42_simbrief .sb_big {
+  margin: 0.1em 0 0.2em 0;
+  font-size: 1.45em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+#p42_simbrief .sb_big small {
+  margin-left: 0.35em;
+  font-size: 0.75em;
+  font-weight: normal;
+}
+#p42_simbrief .sb_line {
+  font-size: 0.9em;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+#p42_simbrief .sb_line i {
+  font-style: normal;
+  color: var(--muted);
+  margin-right: 0.3em;
+}
+#p42_simbrief .sb_tile {
+  text-align: center;
+  padding: 0.4em 0.3em;
+}
+#p42_simbrief .sb_tile .sb_value {
+  margin-top: 0.1em;
+  font-size: 1.05em;
+  white-space: nowrap;
+}
+#p42_simbrief .sb_tag {
+  margin-left: 0.4em;
+  padding: 0 0.35em;
+  font-size: 0.78em;
+  border-radius: 0.25em;
+  vertical-align: 0.1em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+#p42_simbrief .sb_tag.live {
+  color: var(--green);
+  border-color: rgba(76, 194, 122, 0.55);
+}
+
+/* key/value tables (fuel, weights, perf) */
+#p42_simbrief .sb_kv {
+  display: flex;
+  font-size: 0.9em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+#p42_simbrief .sb_kv > span:first-child {
+  flex: 1;
+  margin-right: 0.8em;
+  color: var(--muted);
+}
+#p42_simbrief .sb_kv.total {
+  margin-top: 0.2em;
+  padding-top: 0.2em;
+  border-top: 1px solid var(--line);
+  font-weight: bold;
+}
+#p42_simbrief .sb_kv.total > span:first-child {
+  color: var(--text);
+}
+#p42_simbrief .sb_kv.sep {
+  margin-top: 0.2em;
+  padding-top: 0.2em;
+  border-top: 1px solid var(--line);
+}
+
+/* stacked fuel bar */
+#p42_simbrief .sb_stack {
+  display: flex;
+  height: 0.5em;
+  margin: 0.45em 0 0.4em 0;
+  border-radius: 0.25em;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+#p42_simbrief .sb_stack span {
+  height: 100%;
+  margin-right: 1px;
+}
+#p42_simbrief .sb_legend {
+  display: flex;
+  flex-wrap: wrap;
+}
+#p42_simbrief .sb_legend span {
+  margin-right: 0.9em;
+  font-size: 0.82em;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--muted);
+}
+#p42_simbrief .sb_legend b {
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-right: 0.35em;
+  border-radius: 0.12em;
+}
+#p42_simbrief .sb_legend em {
+  font-style: normal;
+  color: var(--text);
+  margin-left: 0.3em;
+}
+
+/* weight bars against their limits */
+#p42_simbrief .sb_weight {
+  display: flex;
+  align-items: center;
+  font-size: 0.9em;
+  line-height: 1.9;
+}
+#p42_simbrief .sb_weight .sb_wname {
+  width: 2.6em;
+  color: var(--label);
+}
+#p42_simbrief .sb_weight .sb_wvalue {
+  width: 10.5em;
+  white-space: nowrap;
+}
+#p42_simbrief .sb_track {
+  flex: 1;
+  height: 0.35em;
+  border-radius: 0.2em;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+#p42_simbrief .sb_fill {
+  height: 100%;
+  border-radius: 0.2em;
+  background-color: var(--accent);
+}
+#p42_simbrief .sb_weight.warn .sb_fill { background-color: var(--amber); }
+#p42_simbrief .sb_weight.over .sb_fill { background-color: var(--red); }
+#p42_simbrief .sb_weight .sb_flag {
+  width: 1.2em;
+  margin-left: 0.4em;
+  text-align: center;
+  font-weight: bold;
+}
+#p42_simbrief .sb_weight.warn .sb_flag { color: var(--amber); }
+#p42_simbrief .sb_weight.over .sb_flag { color: var(--red); }
+
+/* route, weather, notes and buttons */
+#p42_simbrief .sb_routetext {
+  margin-top: 0.3em;
+  font-size: 0.92em;
+  line-height: 1.55;
+  word-spacing: 0.1em;
+}
+#p42_simbrief .sb_metar {
+  margin-top: 0.3em;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.84em;
+  line-height: 1.45;
+}
+#p42_simbrief .sb_note {
+  font-size: 0.86em;
+  line-height: 1.45;
+  color: var(--muted);
+}
+#p42_simbrief .sb_actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0.25em 0.2em 0.25em;
+}
+#p42_simbrief .sb_pill {
+  margin: 0.3em 0.5em 0 0;
+  padding: 0.25em 0.8em;
+  font-size: 0.86em;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 1em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#p42_simbrief .sb_pill:hover {
+  background-color: rgba(255, 255, 255, 0.1);
 }

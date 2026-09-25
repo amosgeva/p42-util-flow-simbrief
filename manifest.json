@@ -4,12 +4,12 @@
     "title": "Flow Scripts by wasabidad - simbrief",
     "manufacturer": "",
     "creator": "wasabidad",
-    "package_version": "1.4.0",
+    "package_version": "2.0.0",
     "minimum_game_version": "1.0.0",
     "release_notes": {
         "neutral": {
-            "LastUpdate": "v1.4.0: Fixed error handling and false timeout errors, empty window on start, route colouring and element ID clashes with other widgets. Added live QNH from the sim, arrival runway, OFP age, cached OFP, tile status and more Otto commands.",
-            "OlderHistory": "v1.3 (2023-03-30): Route colorize, metric tons, font size via scroll wheel."
+            "LastUpdate": "v2.0.0: Redesigned window with a header and tabs (Overview, Fuel & Weights, Route, Weather, Perf). Full fuel plan, weight limits, SID/STAR and step climbs, OFP METARs, takeoff and landing performance, copy route / ATC flight plan, open OFP PDF, route colour settings.",
+            "OlderHistory": "v1.4.0: Bug fixes, live QNH, saved OFP, tile status, Otto commands. v1.3 (2023-03-30): Route colorize, metric tons, font size via scroll wheel."
         }
     }
 }
