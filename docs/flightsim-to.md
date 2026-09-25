@@ -51,7 +51,7 @@ Updating from an earlier version: delete the old `p42-util-flow-wasabidad-simbri
 **Credits**
 
 Original widget by wasabidad. Versions 1.4 and later by Amos Geva, with the original author's permission.
-Source code, issue tracker and full changelog: https://github.com/amosgeva/p42-util-flow-wasabidad-simbrief
+Source code, issue tracker and full changelog: https://github.com/amosgeva/p42-util-flow-simbrief
 
 Not affiliated with Parallel 42, Navigraph/SimBrief or Microsoft.
 

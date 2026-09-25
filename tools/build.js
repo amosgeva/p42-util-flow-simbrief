@@ -49,19 +49,30 @@ function walk(dir) {
 }
 
 // Same shape as MSFSLayoutGenerator: sizes plus Windows FILETIME (100 ns ticks since 1601).
+// A file whose size is unchanged keeps its recorded date, so checkouts don't churn layout.json.
 function writeLayout() {
+  const layoutPath = path.join(root, 'layout.json');
+  const previous = {};
+  try {
+    const raw = fs.readFileSync(layoutPath, 'utf8').replace(/"date":(\d+)/g, '"date":"$1"');
+    JSON.parse(raw).content.forEach((e) => { previous[e.path] = e; });
+  } catch (e) {
+    // no usable layout.json yet
+  }
   const files = ['ContentInfo', 'Flow'].flatMap((d) => walk(path.join(root, d))).sort();
   const content = files.map((f) => {
     const st = fs.statSync(f);
+    const rel = path.relative(root, f).split(path.sep).join('/');
+    const old = previous[rel];
     return {
-      path: path.relative(root, f).split(path.sep).join('/'),
+      path: rel,
       size: st.size,
-      date: (BigInt(Math.floor(st.mtimeMs)) + 11644473600000n) * 10000n,
+      date: old && old.size === st.size ? BigInt(old.date) : (BigInt(Math.floor(st.mtimeMs)) + 11644473600000n) * 10000n,
     };
   });
   const json = JSON.stringify({ content }, (k, v) => (typeof v === 'bigint' ? '@@' + v + '@@' : v))
     .replace(/"@@(\d+)@@"/g, '$1');
-  fs.writeFileSync(path.join(root, 'layout.json'), json);
+  fs.writeFileSync(layoutPath, json);
 }
 
 const mode = process.argv[2];

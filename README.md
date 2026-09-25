@@ -1,6 +1,6 @@
 # SimBrief OFP widget for //42 Flow
 
-[![CI](https://github.com/amosgeva/p42-util-flow-wasabidad-simbrief/actions/workflows/ci.yml/badge.svg)](https://github.com/amosgeva/p42-util-flow-wasabidad-simbrief/actions/workflows/ci.yml)
+[![CI](https://github.com/amosgeva/p42-util-flow-simbrief/actions/workflows/ci.yml/badge.svg)](https://github.com/amosgeva/p42-util-flow-simbrief/actions/workflows/ci.yml)
 
 A free [Parallel 42 Flow](https://parallel42.com/) widget for Microsoft Flight Simulator 2024 (it also runs in MSFS 2020). It shows your latest [SimBrief](https://www.simbrief.com/) OFP in a small window you can drag anywhere in the sim, so you don't need to alt-tab to a browser or tablet.
 
@@ -28,7 +28,7 @@ The last OFP is saved, so it appears instantly when you open the window, even of
 
 ## Installation
 
-1. Download the latest zip from [Releases](https://github.com/amosgeva/p42-util-flow-wasabidad-simbrief/releases).
+1. Download the latest zip from [Releases](https://github.com/amosgeva/p42-util-flow-simbrief/releases).
 2. Quit the sim.
 3. Extract the zip into your Community folder. You should end up with `Community\p42-util-flow-wasabidad-simbrief\manifest.json`.
 4. Start the sim, open the Flow wheel editor and add the **SimBrief** widget from the COMMUNITY category to your wheel.
