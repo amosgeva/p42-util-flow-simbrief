@@ -15,7 +15,10 @@ const zlib = require('zlib');
 
 const root = path.resolve(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
-const pkg = path.basename(root);
+// The MSFS package name comes from the template, not the checkout folder (which may be named anything).
+const templates = fs.readdirSync(path.join(root, 'Flow', 'templates')).filter((f) => f.endsWith('.json'));
+if (templates.length !== 1) throw new Error('Expected one template in Flow/templates, found ' + templates.length);
+const pkg = path.basename(templates[0], '.json');
 const templatePath = path.join(root, 'Flow', 'templates', pkg + '.json');
 const srcDir = path.join(root, 'src');
 const SOURCES = { code_js: 'code.js', code_html: 'code.html', code_css: 'code.css' };
