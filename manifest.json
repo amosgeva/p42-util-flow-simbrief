@@ -4,11 +4,11 @@
     "title": "Flow Scripts by wasabidad - simbrief",
     "manufacturer": "",
     "creator": "wasabidad",
-    "package_version": "2.0.1",
+    "package_version": "2.0.2",
     "minimum_game_version": "1.0.0",
     "release_notes": {
         "neutral": {
-            "LastUpdate": "v2.0.1: Added the MIT license; the widget works the same as v2.0.0. v2.0.0: Redesigned window with a header and tabs (Overview, Fuel & Weights, Route, Weather, Perf). Full fuel plan, weight limits, SID/STAR and step climbs, OFP METARs, takeoff and landing performance, copy route / ATC flight plan, open OFP PDF, route colour settings.",
+            "LastUpdate": "v2.0.2: The ReadMe now says that Flow Pro is required; the widget works the same as v2.0.0. v2.0.1: Added the MIT license; the widget works the same as v2.0.0. v2.0.0: Redesigned window with a header and tabs (Overview, Fuel & Weights, Route, Weather, Perf). Full fuel plan, weight limits, SID/STAR and step climbs, OFP METARs, takeoff and landing performance, copy route / ATC flight plan, open OFP PDF, route colour settings.",
             "OlderHistory": "v1.4.0: Bug fixes, live QNH, saved OFP, tile status, Otto commands. v1.3 (2023-03-30): Route colorize, metric tons, font size via scroll wheel."
         }
     }

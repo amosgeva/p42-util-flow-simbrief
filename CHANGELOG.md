@@ -3,6 +3,14 @@
 All notable changes to this widget are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.0.2] - 2026-12-27
+
+The widget works the same as v2.0.0 and v2.0.1, so there is no need to update from them.
+
+### Changed
+
+- The README and the ReadMe.txt in the zip now say that the widget needs Parallel 42 Flow Pro.
+
 ## [2.0.1] - 2026-12-27
 
 The widget works the same as v2.0.0, so there is no need to update from it.
@@ -83,5 +91,6 @@ Last version by the original author, wasabidad. Earlier versions did not keep a 
 - Text size changes with the mouse wheel. Double-click closes the window.
 - SimBrief ID can be set in the widget settings or with `simbrief id <name>` in Otto.
 
+[2.0.2]: https://github.com/amosgeva/p42-util-flow-simbrief/releases/tag/v2.0.2
 [2.0.1]: https://github.com/amosgeva/p42-util-flow-simbrief/releases/tag/v2.0.1
 [2.0.0]: https://github.com/amosgeva/p42-util-flow-simbrief/releases/tag/v2.0.0
