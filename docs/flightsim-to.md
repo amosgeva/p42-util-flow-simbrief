@@ -57,6 +57,10 @@ Not affiliated with Parallel 42, Navigraph/SimBrief or Microsoft.
 
 ## Changelog (for the version field)
 
+**2.0.1**
+
+- Added the MIT license. The widget works the same as 2.0.0.
+
 **2.0.0**
 
 - New: tabbed window with a header bar: Overview, Fuel & Weights, Route, Weather, Perf.
