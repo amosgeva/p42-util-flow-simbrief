@@ -1,6 +1,6 @@
 {
   "name": "p42-util-flow-wasabidad-simbrief",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "license": "MIT",
   "description": "SimBrief OFP widget for Parallel 42 Flow in Microsoft Flight Simulator 2024 / 2020",

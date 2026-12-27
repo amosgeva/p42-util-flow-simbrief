@@ -1,4 +1,4 @@
-SIMBRIEF OFP WIDGET FOR //42 FLOW - v2.0.0
+SIMBRIEF OFP WIDGET FOR //42 FLOW - v2.0.1
 
 Shows your latest SimBrief OFP in a draggable window inside the sim, with tabs for the overview, fuel & weights, route, weather and takeoff/landing performance.
 
@@ -52,6 +52,9 @@ USAGE:
 - Otto commands: simbrief | simbrief on | simbrief off | simbrief refresh | simbrief id <name>
 
 CHANGELOG:
+
+v2.0.1
+- Added the MIT license. The widget works the same as v2.0.0, so there is no need to update from it.
 
 v2.0.0
 - New: redesigned window with a header (flight, OFP age, reload / copy / close buttons) and tabs: Overview, Fuel & Weights, Route, Weather, Perf.
