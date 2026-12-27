@@ -26,7 +26,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Weights of 10,000 and more are shown with thousands separators, e.g. `59,778 kg`.
 - An OFP saved by v1.4 is loaded again from SimBrief the first time v2 opens.
 
-## [1.4.0] - Unreleased
+## [1.4.0] - Not released separately
+
+Never released on its own; these changes shipped as part of v2.0.0.
 
 ### Fixed
 
@@ -74,4 +76,3 @@ Last version by the original author, wasabidad. Earlier versions did not keep a 
 - SimBrief ID can be set in the widget settings or with `simbrief id <name>` in Otto.
 
 [2.0.0]: https://github.com/amosgeva/p42-util-flow-simbrief/releases/tag/v2.0.0
-[1.4.0]: https://github.com/amosgeva/p42-util-flow-simbrief/releases/tag/v1.4.0
