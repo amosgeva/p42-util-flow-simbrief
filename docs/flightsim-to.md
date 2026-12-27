@@ -1,10 +1,31 @@
-# flightsim.to listing
+# flightsim.to listing for v2.0.1
 
-Copy the sections below into the flightsim.to upload form. This file is not part of the release zip.
+Copy each section below into the matching field of the upload form. To keep the headings and lists, copy from the rendered page on GitHub rather than from the raw file. This file is not part of the release zip.
+
+## Before you upload
+
+Rules checked on 2026-12-27: [General Rules for User Uploads](https://flightsim.to/support/article/general-rules-for-user-uploads).
+
+- [ ] **Listing:** wasabidad's v1.3 is already on flightsim.to as [Flow SimBrief OFP](https://flightsim.to/addon/48093/flow-simbrief-ofp). Agree with them whether v2.0.1 becomes an update there or a new listing.
+- [ ] **Permission:** keep wasabidad's written permission at hand. flightsim.to can ask for it, and credit alone isn't enough.
+- [ ] **Screenshots:** at least two, taken in the sim, 512 x 512 pixels or larger and up to 5 MB each. Good ones: the Overview tab and the Route tab. AI mockups don't count.
+- [ ] **Virus scan:** scan the zip on [VirusTotal](https://www.virustotal.com/). It must show zero detections.
+
+## Form fields
+
+| Field | Value |
+|---|---|
+| File | [p42-util-flow-wasabidad-simbrief-v2.0.1.zip](https://github.com/amosgeva/p42-util-flow-simbrief/releases/download/v2.0.1/p42-util-flow-wasabidad-simbrief-v2.0.1.zip) from the GitHub release, not GitHub's "Source code" zip |
+| SHA-256 | `eed80ee456dcc4b6d4bc3ac3ffef3a5c564810de450bf713050bfef17bfb67b9` |
+| Version | 2.0.1 |
+| Category | User Content > Flow Pro Widgets |
+| Simulator | MSFS 2024 and MSFS 2020 |
+| License | MIT |
+| Price | Free |
 
 ## Title
 
-SimBrief OFP widget for //42 Flow
+SimBrief OFP Widget for Flow Pro
 
 ## Short description
 
@@ -12,7 +33,7 @@ Your latest SimBrief OFP in a tabbed in-sim window: live QNH, fuel plan, weight 
 
 ## Description
 
-A free widget for Parallel 42 Flow that shows your latest SimBrief flight plan inside the sim. Open it from the Flow wheel and you have your OFP data on screen without alt-tabbing to a browser or tablet.
+A free widget for Parallel 42 Flow Pro that shows your latest SimBrief flight plan inside the sim. Open it from the Flow wheel and you have your OFP data on screen without alt-tabbing to a browser or tablet.
 
 **What it shows**
 
@@ -36,8 +57,8 @@ A free widget for Parallel 42 Flow that shows your latest SimBrief flight plan i
 **Requirements**
 
 - Microsoft Flight Simulator 2024 (also runs in MSFS 2020)
-- Parallel 42 Flow
-- A SimBrief account
+- Parallel 42 Flow Pro (sold separately by Parallel 42)
+- A SimBrief account with at least one generated flight plan
 
 **Installation**
 
@@ -48,9 +69,16 @@ A free widget for Parallel 42 Flow that shows your latest SimBrief flight plan i
 
 Updating from an earlier version: delete the old `p42-util-flow-wasabidad-simbrief` folder, install this one, then **remove the SimBrief tile from your Flow wheel and add it again**. Each tile keeps its own copy of the widget, so an old tile keeps running the old version. Then set your SimBrief ID again, because the new tile starts with default settings.
 
-**Credits**
+**Good to know**
+
+- It shows the last flight plan you generated on SimBrief. If you see an old flight, generate the new one and press the reload button.
+- If the sim has no QNH for an airport, the widget shows the one saved in your OFP, marked `OFP`. It may be out of date.
+- The Perf tab only has takeoff and landing data when SimBrief calculated it for your aircraft.
+
+**Credits and license**
 
 Original widget by wasabidad. Versions 1.4 and later by Amos Geva, with the original author's permission.
+Free and open source under the MIT license, which is included in the zip.
 Source code, issue tracker and full changelog: https://github.com/amosgeva/p42-util-flow-simbrief
 
 Not affiliated with Parallel 42, Navigraph/SimBrief or Microsoft.
@@ -68,7 +96,7 @@ Not affiliated with Parallel 42, Navigraph/SimBrief or Microsoft.
 - New: copy the route or ATC flight plan, open the OFP PDF.
 - New: route colour settings; route colours now use SimBrief's navlog.
 
-**1.4.0**
+**1.4.0** (not released separately, included in 2.0.0)
 
 - Fixed: errors now show the real reason instead of always "Failed to fetch OFP".
 - Fixed: no more false errors when SimBrief is slow.
@@ -81,4 +109,4 @@ Not affiliated with Parallel 42, Navigraph/SimBrief or Microsoft.
 
 ## Suggested tags
 
-SimBrief, Flow, Parallel 42, OFP, flight planning, utility, MSFS 2024
+SimBrief, Flow Pro, Parallel 42, OFP, flight planning, utility, MSFS 2024
