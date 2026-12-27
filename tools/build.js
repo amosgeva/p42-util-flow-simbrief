@@ -112,7 +112,7 @@ if (mode === '--zip') writeZip();
 
 // Only what MSFS needs goes in the release, inside a folder named after the package.
 function writeZip() {
-  const files = ['manifest.json', 'layout.json', 'ReadMe.txt']
+  const files = ['manifest.json', 'layout.json', 'ReadMe.txt', 'LICENSE']
     .map((f) => path.join(root, f))
     .concat(['ContentInfo', 'Flow'].flatMap((d) => walk(path.join(root, d))).sort());
   const out = path.join(root, 'dist', pkg + '-v' + manifest.package_version + '.zip');

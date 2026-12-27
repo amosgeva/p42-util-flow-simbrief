@@ -4,6 +4,7 @@ Shows your latest SimBrief OFP in a draggable window inside the sim, with tabs f
 
 Original widget by wasabidad. Versions 1.4 and later by Amos Geva, with the original author's permission.
 Source code, issues and full changelog: https://github.com/amosgeva/p42-util-flow-simbrief
+License: MIT, see the LICENSE file.
 Not affiliated with Parallel 42, Navigraph/SimBrief or Microsoft.
 
 WELCOME! This widget was created by a //42 Flow PRO user. Pro is a platform for power users. With Pro and basic JavaScript knowledge, you can create custom widgets and share them! Want to learn more?

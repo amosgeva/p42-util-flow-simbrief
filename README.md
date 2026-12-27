@@ -99,6 +99,7 @@ Flow/templates/      the packed Flow template (generated, but committed because 
 ContentInfo/         thumbnail shown in the sim's content manager
 manifest.json        MSFS package manifest; package_version is the widget version
 ReadMe.txt           install notes included in the release zip
+LICENSE              MIT license, also included in the release zip
 ```
 
 ```sh
@@ -139,4 +140,4 @@ This is a community project. It is not affiliated with or endorsed by Parallel 4
 
 ## License
 
-Not yet chosen. It will be agreed with the original author.
+[MIT](LICENSE), agreed with the original author. Copyright (c) 2023 wasabidad, 2026 Amos Geva.
