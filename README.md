@@ -102,7 +102,7 @@ ReadMe.txt           install notes included in the release zip
 ```
 
 ```sh
-npm install        # test dependencies only; building needs plain Node.js 20+
+npm install        # test dependencies only (Node.js 22.22.2+); building needs plain Node.js 20+
 npm run build      # src/ -> Flow/templates/*.json and layout.json
 npm run check      # fail if the template is out of date with src/
 npm test           # build, then run the tests
