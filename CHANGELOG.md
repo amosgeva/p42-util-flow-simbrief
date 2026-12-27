@@ -3,6 +3,12 @@
 All notable changes to this widget are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- MIT license, agreed with the original author. The release zip now includes it.
+
 ## [2.0.0] - 2026-12-27
 
 ### Added
