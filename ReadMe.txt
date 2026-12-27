@@ -1,4 +1,4 @@
-SIMBRIEF OFP WIDGET FOR //42 FLOW - v2.0.1
+SIMBRIEF OFP WIDGET FOR //42 FLOW - v2.0.2
 
 Shows your latest SimBrief OFP in a draggable window inside the sim, with tabs for the overview, fuel & weights, route, weather and takeoff/landing performance.
 
@@ -12,6 +12,12 @@ WELCOME! This widget was created by a //42 Flow PRO user. Pro is a platform for 
 Check out http://www.parallel42.com/helloflow
 
 DISCLAIMER: You are using user-created content. Parallel 42 is not responsible for distributing or maintaining this widget. Please install at your own risk and practice common sense when vetting the source.
+
+REQUIREMENTS:
+
+- Microsoft Flight Simulator 2024 or 2020
+- Parallel 42 Flow Pro (sold separately by Parallel 42)
+- A SimBrief account
 
 INSTALLATION:
 
@@ -52,6 +58,9 @@ USAGE:
 - Otto commands: simbrief | simbrief on | simbrief off | simbrief refresh | simbrief id <name>
 
 CHANGELOG:
+
+v2.0.2
+- The ReadMe now says that the widget needs Flow Pro. The widget works the same as v2.0.0 and v2.0.1.
 
 v2.0.1
 - Added the MIT license. The widget works the same as v2.0.0, so there is no need to update from it.

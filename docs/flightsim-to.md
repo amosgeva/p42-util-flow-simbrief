@@ -1,4 +1,4 @@
-# flightsim.to listing for v2.0.1
+# flightsim.to listing for v2.0.2
 
 Copy each section below into the matching field of the upload form. To keep the headings and lists, copy from the rendered page on GitHub rather than from the raw file. This file is not part of the release zip.
 
@@ -6,7 +6,7 @@ Copy each section below into the matching field of the upload form. To keep the 
 
 Rules checked on 2026-12-27: [General Rules for User Uploads](https://flightsim.to/support/article/general-rules-for-user-uploads).
 
-- [ ] **Listing:** wasabidad's v1.3 is already on flightsim.to as [Flow SimBrief OFP](https://flightsim.to/addon/48093/flow-simbrief-ofp). Agree with them whether v2.0.1 becomes an update there or a new listing.
+- [ ] **Listing:** wasabidad's v1.3 is already on flightsim.to as [Flow SimBrief OFP](https://flightsim.to/addon/48093/flow-simbrief-ofp). Agree with them whether v2.0.2 becomes an update there or a new listing.
 - [ ] **Permission:** keep wasabidad's written permission at hand. flightsim.to can ask for it, and credit alone isn't enough.
 - [ ] **Screenshots:** at least two, taken in the sim, 512 x 512 pixels or larger and up to 5 MB each. Good ones: the Overview tab and the Route tab. AI mockups don't count.
 - [ ] **Virus scan:** scan the zip on [VirusTotal](https://www.virustotal.com/). It must show zero detections.
@@ -15,9 +15,8 @@ Rules checked on 2026-12-27: [General Rules for User Uploads](https://flightsim.
 
 | Field | Value |
 |---|---|
-| File | [p42-util-flow-wasabidad-simbrief-v2.0.1.zip](https://github.com/amosgeva/p42-util-flow-simbrief/releases/download/v2.0.1/p42-util-flow-wasabidad-simbrief-v2.0.1.zip) from the GitHub release, not GitHub's "Source code" zip |
-| SHA-256 | `eed80ee456dcc4b6d4bc3ac3ffef3a5c564810de450bf713050bfef17bfb67b9` |
-| Version | 2.0.1 |
+| File | [p42-util-flow-wasabidad-simbrief-v2.0.2.zip](https://github.com/amosgeva/p42-util-flow-simbrief/releases/download/v2.0.2/p42-util-flow-wasabidad-simbrief-v2.0.2.zip) from the GitHub release, not GitHub's "Source code" zip |
+| Version | 2.0.2 |
 | Category | User Content > Flow Pro Widgets |
 | Simulator | MSFS 2024 and MSFS 2020 |
 | License | MIT |
@@ -84,6 +83,10 @@ Source code, issue tracker and full changelog: https://github.com/amosgeva/p42-u
 Not affiliated with Parallel 42, Navigraph/SimBrief or Microsoft.
 
 ## Changelog (for the version field)
+
+**2.0.2**
+
+- The ReadMe now says that Flow Pro is required. The widget works the same as 2.0.0.
 
 **2.0.1**
 

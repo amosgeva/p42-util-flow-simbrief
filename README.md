@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/amosgeva/p42-util-flow-simbrief/actions/workflows/ci.yml/badge.svg)](https://github.com/amosgeva/p42-util-flow-simbrief/actions/workflows/ci.yml)
 
-A free [Parallel 42 Flow](https://parallel42.com/) widget for Microsoft Flight Simulator 2024 (it also runs in MSFS 2020). It shows your latest [SimBrief](https://www.simbrief.com/) OFP in a small window you can drag anywhere in the sim, so you don't need to alt-tab to a browser or tablet.
+A free [Parallel 42 Flow Pro](https://parallel42.com/) widget for Microsoft Flight Simulator 2024 (it also runs in MSFS 2020). It shows your latest [SimBrief](https://www.simbrief.com/) OFP in a small window you can drag anywhere in the sim, so you don't need to alt-tab to a browser or tablet.
 
 ## What it shows
 
@@ -23,7 +23,7 @@ The last OFP is saved, so it appears instantly when you open the window, even of
 ## Requirements
 
 - Microsoft Flight Simulator 2024 or 2020
-- [Parallel 42 Flow](https://parallel42.com/)
+- [Parallel 42 Flow Pro](https://parallel42.com/) (sold separately by Parallel 42)
 - A SimBrief account and at least one generated flight plan
 
 ## Installation
