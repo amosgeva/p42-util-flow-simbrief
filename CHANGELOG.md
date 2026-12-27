@@ -3,7 +3,7 @@
 All notable changes to this widget are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-27
 
 ### Added
 
@@ -73,4 +73,5 @@ Last version by the original author, wasabidad. Earlier versions did not keep a 
 - Text size changes with the mouse wheel. Double-click closes the window.
 - SimBrief ID can be set in the widget settings or with `simbrief id <name>` in Otto.
 
+[2.0.0]: https://github.com/amosgeva/p42-util-flow-simbrief/releases/tag/v2.0.0
 [1.4.0]: https://github.com/amosgeva/p42-util-flow-simbrief/releases/tag/v1.4.0
